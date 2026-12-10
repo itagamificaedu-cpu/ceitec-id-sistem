@@ -477,6 +477,12 @@ export default function Login() {
                 <p>Entre com suas credenciais para acessar o sistema</p>
               </div>
 
+              {/* Desde 10/12/2026 professores e escolas usam o ItaGame. */}
+              <a href="https://itagame.itatecnologiaeducacional.tech/login"
+                style={{ display: 'block', width: '100%', marginBottom: 16, padding: '10px 14px', borderRadius: 10, background: '#fff7e6', border: '1px solid #f5a623', color: '#1e3a5f', fontSize: 13, textDecoration: 'none' }}>
+                <b>Professor ou escola?</b> O painel agora é o ItaGame. Clique aqui para entrar lá. →
+              </a>
+
               {/* Form */}
               <form onSubmit={handleSubmit} noValidate style={{ width: '100%' }}>
 

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import api from './api'
 import Login from './pages/Login'
+import SiteEmpresa from './pages/SiteEmpresa'
 import Dashboard from './pages/Dashboard'
 import Alunos from './pages/Alunos'
 import CadastroAluno from './pages/CadastroAluno'
@@ -148,7 +149,8 @@ export default function App() {
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        {/* Desde 10/12/2026 a raiz é o site da empresa; o painel antigo segue em /login e /dashboard. */}
+        <Route path="/" element={<SiteEmpresa />} />
 
         {/* Core */}
         <Route path="/dashboard" element={<P><Dashboard /></P>} />
