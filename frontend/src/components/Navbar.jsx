@@ -62,17 +62,17 @@ const SECOES_ESTATICAS = [
   {
     titulo: 'ATIVIDADES PRESENCIAIS',
     itens: [
-      { path: '/quiz',           label: 'Quiz Interativo',  icon: '🎯' },
-      { path: '/cabo-de-guerra', label: 'Cabo de Guerra',   icon: '🪢' },
-      { href: '/cabo-de-guerra.html', label: 'Batalha de Calculadoras', icon: '🧮' },
-      { href: '/cabo-de-guerra-online.html', label: 'Batalha Online 🔥', icon: '🪢' },
+      { path: '/quiz',           label: 'Quiz Interativo',  icon: '🎯', pausado: true },
+      { path: '/cabo-de-guerra', label: 'Cabo de Guerra',   icon: '🪢', pausado: true },
+      { href: '/cabo-de-guerra.html', label: 'Batalha de Calculadoras', icon: '🧮', pausado: true },
+      { href: '/cabo-de-guerra-online.html', label: 'Batalha Online 🔥', icon: '🪢', pausado: true },
     ]
   },
   {
     titulo: 'PEDAGÓGICO',
     itens: [
       { path: '/corretor-resultados', label: 'Resultados Corretor de Provas',   icon: '📋' },
-      { path: '/avaliacoes',          label: 'Avaliações da Plataforma',        icon: '📝' },
+      { path: '/avaliacoes',          label: 'Avaliações da Plataforma',        icon: '📝', pausado: true },
       { href: '/quiz-copa/',   label: 'Copa do Saber',        icon: '⚽', pausado: true },
       { path: '/desempenho', label: 'Desempenho Acadêmico', icon: '📊' },
       { path: '/diagnostico',         label: 'Diagnóstico por Disciplina',      icon: '🔬' },
@@ -106,8 +106,8 @@ const SECOES_ESTATICAS = [
     titulo: 'RELATÓRIOS',
     itens: [
       { path: '/relatorios',    label: 'Relatórios Gerais',     icon: '📈' },
-      { path: '/planos',        label: 'Planos de Assinatura',  icon: '💳' },
-      { path: '/minha-licenca', label: 'Minha Licença',         icon: '🔐' },
+      { path: '/planos',        label: 'Planos de Assinatura',  icon: '💳', pausado: true },
+      { path: '/minha-licenca', label: 'Minha Licença',         icon: '🔐', pausado: true },
     ]
   },
 ]
@@ -243,10 +243,10 @@ export default function Navbar() {
         {
           titulo: 'FERRAMENTAS',
           itens: [
-            { path: '/quiz',           label: 'Quiz Interativo',         icon: '🎯' },
-            { path: '/quiz/novo',      label: 'Criar Quiz',              icon: '➕' },
-            { path: '/avaliacoes',     label: 'Avaliações',              icon: '📝' },
-            { path: '/avaliacoes/nova',label: 'Criar Avaliação',         icon: '➕' },
+            { path: '/quiz',           label: 'Quiz Interativo',         icon: '🎯', pausado: true },
+            { path: '/quiz/novo',      label: 'Criar Quiz',              icon: '➕', pausado: true },
+            { path: '/avaliacoes',     label: 'Avaliações',              icon: '📝', pausado: true },
+            { path: '/avaliacoes/nova',label: 'Criar Avaliação',         icon: '➕', pausado: true },
             { href: '/quiz-copa/',     label: 'Copa do Saber',           icon: '⚽', pausado: true },
           ]
         },
@@ -254,7 +254,7 @@ export default function Navbar() {
           titulo: 'CEITEC GAME',
           itens: [
             { path: '/itagame',      label: 'ItagGame — Painel',       icon: '🎮' },
-            { path: '/cubo-magico',  label: 'Campeonato Cubo Mágico',  icon: '🧩' },
+            { path: '/cubo-magico',  label: 'Campeonato Cubo Mágico',  icon: '🧩', pausado: true },
           ]
         },
       ]
@@ -275,17 +275,17 @@ export default function Navbar() {
         {
           titulo: 'ATIVIDADES PRESENCIAIS',
           itens: [
-            { path: '/quiz',           label: 'Quiz Interativo',  icon: '🎯' },
-            { path: '/cabo-de-guerra', label: 'Cabo de Guerra',   icon: '🪢' },
-            { href: '/cabo-de-guerra.html', label: 'Batalha de Calculadoras', icon: '🧮' },
-            { href: '/cabo-de-guerra-online.html', label: 'Batalha Online 🔥', icon: '🪢' },
+            { path: '/quiz',           label: 'Quiz Interativo',  icon: '🎯', pausado: true },
+            { path: '/cabo-de-guerra', label: 'Cabo de Guerra',   icon: '🪢', pausado: true },
+            { href: '/cabo-de-guerra.html', label: 'Batalha de Calculadoras', icon: '🧮', pausado: true },
+            { href: '/cabo-de-guerra-online.html', label: 'Batalha Online 🔥', icon: '🪢', pausado: true },
           ]
         },
         {
           titulo: 'PEDAGÓGICO',
           itens: [
             { path: '/corretor-resultados', label: 'Resultados Corretor',       icon: '📋' },
-            { path: '/avaliacoes',          label: 'Avaliações da Plataforma',  icon: '📝' },
+            { path: '/avaliacoes',          label: 'Avaliações da Plataforma',  icon: '📝', pausado: true },
             { href: '/quiz-copa/',   label: 'Copa do Saber',        icon: '⚽', pausado: true },
             { path: '/diagnostico',         label: 'Diagnóstico por Disciplina',icon: '🔬' },
             { path: '/ocorrencias',         label: 'Ocorrências',               icon: '⚠️' },
@@ -298,7 +298,7 @@ export default function Navbar() {
           itens: [
             { path: '/itagame',      label: 'ItagGame — Painel',       icon: '🎮' },
             { href: '/quiz-copa/',   label: 'Copa do Saber',           icon: '⚽', pausado: true },
-            { path: '/cubo-magico',  label: 'Campeonato Cubo Mágico',  icon: '🧩' },
+            { path: '/cubo-magico',  label: 'Campeonato Cubo Mágico',  icon: '🧩', pausado: true },
             { path: '/divisao-equipes', label: 'Divisão de Equipes',   icon: '🎲' },
           ]
         },
