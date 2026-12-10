@@ -73,7 +73,7 @@ const SECOES_ESTATICAS = [
     itens: [
       { path: '/corretor-resultados', label: 'Resultados Corretor de Provas',   icon: '📋' },
       { path: '/avaliacoes',          label: 'Avaliações da Plataforma',        icon: '📝' },
-      { href: '/quiz-copa/',   label: 'Copa do Saber',        icon: '⚽' },
+      { href: '/quiz-copa/',   label: 'Copa do Saber',        icon: '⚽', pausado: true },
       { path: '/desempenho', label: 'Desempenho Acadêmico', icon: '📊' },
       { path: '/diagnostico',         label: 'Diagnóstico por Disciplina',      icon: '🔬' },
       { path: '/ocorrencias',         label: 'Ocorrências',                     icon: '⚠️' },
@@ -84,7 +84,7 @@ const SECOES_ESTATICAS = [
   {
     titulo: '⚽ LIGA JOVEM 2026',
     itens: [
-      { path: '/cubo-magico', label: 'Campeonato Cubo Mágico',  icon: '🧩' },
+      { path: '/cubo-magico', label: 'Campeonato Cubo Mágico',  icon: '🧩', pausado: true },
     ]
   },
   {
@@ -92,7 +92,7 @@ const SECOES_ESTATICAS = [
     itens: [
       { path: '/sala-maker',               label: 'Sala Maker',                icon: '🔧' },
       { path: '/empreendedorismo-digital', label: 'Empreendedorismo Digital',  icon: '💼' },
-      { path: '/mobile-tracker', label: 'Rastreador de Celular', icon: '📍' },
+      { path: '/mobile-tracker', label: 'Rastreador de Celular', icon: '📍', pausado: true },
     ]
   },
   {
@@ -229,7 +229,7 @@ export default function Navbar() {
   const isItaAdmin   = usuario.perfil === 'ita_admin'
   const isLigaJovem  = usuario.perfil === 'liga_jovem'
 
-  const secoes = isLigaJovem
+  const secoesTodas = isLigaJovem
     ? [
         {
           titulo: '⚽ DESAFIO LIGA JOVEM 2026',
@@ -247,7 +247,7 @@ export default function Navbar() {
             { path: '/quiz/novo',      label: 'Criar Quiz',              icon: '➕' },
             { path: '/avaliacoes',     label: 'Avaliações',              icon: '📝' },
             { path: '/avaliacoes/nova',label: 'Criar Avaliação',         icon: '➕' },
-            { href: '/quiz-copa/',     label: 'Copa do Saber',           icon: '⚽' },
+            { href: '/quiz-copa/',     label: 'Copa do Saber',           icon: '⚽', pausado: true },
           ]
         },
         {
@@ -286,7 +286,7 @@ export default function Navbar() {
           itens: [
             { path: '/corretor-resultados', label: 'Resultados Corretor',       icon: '📋' },
             { path: '/avaliacoes',          label: 'Avaliações da Plataforma',  icon: '📝' },
-            { href: '/quiz-copa/',   label: 'Copa do Saber',        icon: '⚽' },
+            { href: '/quiz-copa/',   label: 'Copa do Saber',        icon: '⚽', pausado: true },
             { path: '/diagnostico',         label: 'Diagnóstico por Disciplina',icon: '🔬' },
             { path: '/ocorrencias',         label: 'Ocorrências',               icon: '⚠️' },
             { path: '/professor-game',      label: 'Professor Game',            icon: '🏆' },
@@ -297,7 +297,7 @@ export default function Navbar() {
           titulo: 'GAMIFICAÇÃO',
           itens: [
             { path: '/itagame',      label: 'ItagGame — Painel',       icon: '🎮' },
-            { href: '/quiz-copa/',   label: 'Copa do Saber',           icon: '⚽' },
+            { href: '/quiz-copa/',   label: 'Copa do Saber',           icon: '⚽', pausado: true },
             { path: '/cubo-magico',  label: 'Campeonato Cubo Mágico',  icon: '🧩' },
             { path: '/divisao-equipes', label: 'Divisão de Equipes',   icon: '🎲' },
           ]
@@ -320,7 +320,7 @@ export default function Navbar() {
           itens: [
             { onClick: abrirMestre,   label: 'Horário do Dia',   icon: '📅' },
             { onClick: abrirCorretor, label: 'Corretor de Provas', icon: '✅' },
-            { href: '/bolao/',        label: 'Bolão da Copa 2026', icon: '🏆' },
+            { href: '/bolao/',        label: 'Bolão da Copa 2026', icon: '🏆', pausado: true },
           ]
         }
       ]
@@ -340,6 +340,12 @@ export default function Navbar() {
           ]
         },
       ]
+
+  // Etapa 1 da unificação (10/12/2026): módulos parados ficam escondidos do menu,
+  // sem apagar telas nem dados. Para voltar, basta tirar o "pausado: true" do item.
+  const secoes = secoesTodas
+    .map(secao => ({ ...secao, itens: secao.itens.filter(item => !item.pausado) }))
+    .filter(secao => secao.itens.length > 0)
 
   function sair() {
     localStorage.removeItem('token')
