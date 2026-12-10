@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 // Site da empresa (etapa final da unificação, 10/12/2026).
 // O itatecnologiaeducacional.tech passa a ser só a vitrine da ITA:
@@ -35,6 +35,7 @@ const NUMEROS = [
 ]
 
 export default function SiteEmpresa() {
+  useEffect(() => { document.title = 'ITA Tecnologia Educacional · Itapipoca/CE' }, [])
   return (
     <div className="min-h-screen bg-[#f0f4f8] text-slate-800" style={{ fontFamily: "'Exo 2', system-ui, sans-serif" }}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700;900&display=swap'); .orb{font-family:'Orbitron',sans-serif}`}</style>
